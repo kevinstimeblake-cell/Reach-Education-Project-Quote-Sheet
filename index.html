@@ -1,0 +1,1378 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>致远留学工作室 - 项目报价表</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+
+  .page-wrapper { width: 100%; max-width: 860px; }
+
+  /* ========== HEADER ========== */
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 20px 20px 0 0;
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.08);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.05);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 28px; position: relative; z-index: 1;
+  }
+  .brand-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, #d4af37, #f0d060);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; color: #1a1a2e; font-weight: 900;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  }
+  .brand-text h1 { font-size: 24px; font-weight: 700; color: #fff; letter-spacing: 2px; }
+  .brand-text p { font-size: 12px; color: rgba(212,175,55,0.8); letter-spacing: 3px; margin-top: 2px; }
+  .doc-title { position: relative; z-index: 1; }
+  .doc-title h2 { font-size: 18px; font-weight: 400; color: rgba(255,255,255,0.6); letter-spacing: 6px; }
+  .divider-line { width: 50px; height: 2px; background: linear-gradient(90deg, #d4af37, transparent); margin: 16px 0; }
+
+  /* ========== TABS ========== */
+  .region-tab-bar {
+    background: #fff;
+    display: flex;
+    border-bottom: 2px solid #f0f0f0;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .region-tab {
+    flex: 1; text-align: center;
+    padding: 16px 8px; font-size: 14px;
+    font-weight: 500; color: #999;
+    position: relative; cursor: pointer;
+    transition: color 0.2s;
+    user-select: none;
+  }
+  .region-tab:hover { color: #666; }
+  .region-tab.active { color: #1a1a2e; font-weight: 600; }
+  .region-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 15%; width: 70%; height: 3px;
+    background: linear-gradient(90deg, #d4af37, #f0d060);
+    border-radius: 2px;
+  }
+  .region-tab .flag { display: block; font-size: 20px; margin-bottom: 4px; }
+
+  /* ========== CONTENT ========== */
+  .content { background: #fff; padding: 0 40px 40px; }
+  .region-content { display: none; }
+  .region-content.active { display: block; }
+
+  /* PRICE HERO */
+  .price-hero {
+    background: linear-gradient(135deg, #faf8f0, #fff9e6);
+    border: 1.5px solid #e8ddb5;
+    border-radius: 16px;
+    padding: 32px; margin: 32px 0;
+    text-align: center;
+  }
+  .region-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #1a1a2e; color: #d4af37;
+    padding: 6px 20px; border-radius: 30px;
+    font-size: 13px; font-weight: 600; letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .price-label { font-size: 13px; color: #999; margin-bottom: 8px; letter-spacing: 2px; }
+  .price-value { font-size: 52px; font-weight: 900; color: #1a1a2e; line-height: 1; margin-bottom: 4px; }
+  .price-value .currency { font-size: 22px; font-weight: 600; vertical-align: super; margin-right: 4px; color: #d4af37; }
+  .price-value .unit { font-size: 16px; font-weight: 400; color: #999; margin-left: 4px; }
+  .price-note { font-size: 12px; color: #bbb; margin-top: 12px; line-height: 1.8; }
+
+  /* SERVICE SECTIONS */
+  .service-section { margin-bottom: 32px; }
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 18px; padding-bottom: 14px;
+    border-bottom: 1.5px solid #f0f0f0;
+  }
+  .section-number {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #d4af37; font-size: 15px; font-weight: 700; flex-shrink: 0;
+  }
+  .section-title { font-size: 17px; font-weight: 700; color: #1a1a2e; }
+  .section-subtitle { font-size: 12px; color: #aaa; font-weight: 400; }
+  .service-grid { display: grid; gap: 10px; padding-left: 4px; }
+
+  .service-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 16px 18px; background: #fafbfc;
+    border-radius: 12px; border: 1px solid #f0f0f0;
+    transition: all 0.2s ease;
+  }
+  .service-item:hover { background: #f5f7ff; border-color: #e0e4f0; transform: translateX(2px); }
+
+  .item-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0; margin-top: 1px;
+    background: #eef0ff; color: #4a5ab9;
+  }
+  .item-icon.gold { background: #fef8e7; color: #c4972a; }
+  .item-icon.green { background: #eafaf0; color: #2d9d5a; }
+  .item-icon.red { background: #fef0f0; color: #d45555; }
+  .item-icon.purple { background: #f3effe; color: #7c5bbf; }
+  .item-icon.blue { background: #eef5ff; color: #3b7dd8; }
+  .item-icon.teal { background: #e8faf6; color: #1a9a7a; }
+  .item-icon.orange { background: #fff3e8; color: #d4762a; }
+
+  .item-content { flex: 1; }
+  .item-title { font-size: 14.5px; font-weight: 600; color: #333; margin-bottom: 5px; }
+  .item-title .en { font-weight: 400; color: #aaa; font-size: 12px; margin-left: 6px; }
+  .item-desc { font-size: 12.5px; color: #777; line-height: 1.75; }
+
+  .item-bullets { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .item-bullet {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #f0f2f5; color: #666;
+    font-size: 11px; padding: 3px 10px;
+    border-radius: 20px; font-weight: 500;
+  }
+  .item-bullet .dot { width: 4px; height: 4px; border-radius: 50%; background: #d4af37; }
+
+  .item-tag {
+    display: inline-block; background: #fff3e0; color: #e65100;
+    font-size: 11px; padding: 3px 10px; border-radius: 4px;
+    margin-top: 8px; font-weight: 500;
+  }
+
+  /* ========== PREMIUM ========== */
+  .premium-divider { margin: 44px 0 32px; text-align: center; position: relative; }
+  .premium-divider::before {
+    content: '';
+    position: absolute; top: 50%; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  }
+  .premium-divider span {
+    background: #fff; padding: 0 20px; position: relative;
+    font-size: 11px; color: #d4af37; letter-spacing: 4px; font-weight: 600;
+  }
+  .premium-header { text-align: center; margin-bottom: 28px; }
+  .premium-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #d4af37, #f0d060);
+    color: #1a1a2e; padding: 8px 24px; border-radius: 30px;
+    font-size: 14px; font-weight: 700; letter-spacing: 2px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 15px rgba(212,175,55,0.25);
+  }
+  .premium-desc { font-size: 13px; color: #999; line-height: 1.8; }
+  .premium-grid { display: grid; gap: 16px; }
+  .premium-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 16px; padding: 28px 24px;
+    position: relative; overflow: hidden;
+  }
+  .premium-card::before {
+    content: '';
+    position: absolute; top: -30px; right: -30px;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: rgba(212,175,55,0.08);
+  }
+  .premium-card-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px; position: relative; z-index: 1;
+  }
+  .premium-card-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #d4af37, #f0d060);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .premium-card-title { font-size: 17px; font-weight: 700; color: #fff; }
+  .premium-card-title .sub { display: block; font-size: 11px; color: rgba(212,175,55,0.7); font-weight: 400; margin-top: 2px; letter-spacing: 1px; }
+  .premium-card-body { position: relative; z-index: 1; }
+  .premium-card-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.85; margin-bottom: 14px; }
+  .premium-features { display: flex; flex-wrap: wrap; gap: 8px; }
+  .premium-feature {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(212,175,55,0.1);
+    border: 1px solid rgba(212,175,55,0.2);
+    color: #d4af37; font-size: 11.5px;
+    padding: 4px 12px; border-radius: 20px; font-weight: 500;
+  }
+  .premium-note {
+    margin-top: 20px; padding: 16px 20px;
+    background: #fdf8e8; border-left: 3px solid #d4af37;
+    border-radius: 0 10px 10px 0;
+    font-size: 12px; color: #8a7030; line-height: 1.8;
+  }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 0 0 20px 20px;
+    padding: 28px 40px;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-left { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+  .footer-right { font-size: 12px; color: rgba(212,175,55,0.6); font-weight: 500; letter-spacing: 1px; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 600px) {
+    body { padding: 12px 6px; }
+    .header { padding: 32px 20px 28px; }
+    .brand-icon { width: 44px; height: 44px; font-size: 20px; border-radius: 10px; }
+    .brand-text h1 { font-size: 19px; }
+    .brand-text p { font-size: 10px; letter-spacing: 2px; }
+    .doc-title h2 { font-size: 14px; letter-spacing: 4px; }
+    .region-tab .flag { font-size: 16px; }
+    .region-tab { font-size: 10px; padding: 12px 4px; }
+    .content { padding: 0 16px 28px; }
+    .price-hero { padding: 24px 16px; margin: 24px 0; }
+    .price-value { font-size: 38px !important; }
+    .price-value .currency { font-size: 16px !important; }
+    .section-header { gap: 10px; }
+    .section-title { font-size: 15px; }
+    .service-item { padding: 14px 12px; }
+    .item-title .en { display: block; margin-left: 0; margin-top: 2px; }
+    .item-bullets { gap: 4px; }
+    .item-bullet { font-size: 10px; padding: 2px 8px; }
+    .premium-card { padding: 22px 18px; }
+    .premium-card-title { font-size: 15px; }
+    .premium-features { gap: 6px; }
+    .premium-feature { font-size: 10.5px; padding: 3px 10px; }
+    .footer { padding: 20px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">致</div>
+      <div class="brand-text">
+        <h1>致远留学工作室</h1>
+        <p>REACH EDUCATION</p>
+      </div>
+    </div>
+    <div class="doc-title">
+      <div class="divider-line"></div>
+      <h2>项 目 报 价 表</h2>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="region-tab-bar">
+    <div class="region-tab active" onclick="switchTab('hk')">
+      <span class="flag">🇭🇰 🇲🇴</span> 香港 / 澳门
+    </div>
+    <div class="region-tab" onclick="switchTab('uk')">
+      <span class="flag">🇬🇧</span> 英国
+    </div>
+    <div class="region-tab" onclick="switchTab('us')">
+      <span class="flag">🇺🇸</span> 美国
+    </div>
+    <div class="region-tab" onclick="switchTab('au')">
+      <span class="flag">🇦🇺 🇳🇿</span> 澳洲 / 新西兰
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+
+    <!-- ===================== 香港 / 澳门 ===================== -->
+    <div class="region-content active" id="region-hk">
+      <div class="price-hero">
+        <div class="region-badge">🎓 中国香港 · 中国澳门</div>
+        <div class="price-label">服 务 起 步 价</div>
+        <div class="price-value"><span class="currency">¥</span>40,000<span class="unit">起</span></div>
+        <div class="price-note">最终价格根据申请院校数量、专业难度、申请层级等因素综合确定<br>全程一对一专属顾问服务，签约后即刻启动</div>
+      </div>
+
+      <!-- 01 -->
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">01</div>
+          <div><div class="section-title">申请方案与规划</div><div class="section-subtitle">Application Strategy &amp; Planning</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon gold">📊</div>
+            <div class="item-content">
+              <div class="item-title">个人背景深度评估</div>
+              <div class="item-desc">对学生的本科院校层次、GPA 绩点、科研经历、实习经验、竞赛获奖、语言成绩等进行全方位深度分析，精准定位申请竞争力，明确核心优势与待提升维度。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">🎯</div>
+            <div class="item-content">
+              <div class="item-title">专业选择与方向规划</div>
+              <div class="item-desc">基于学生学术兴趣、本科课程匹配度、未来就业前景及行业发展趋势，为学生量身推荐最适合的专业方向，并提供跨专业申请的可行性评估与建议。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>兴趣匹配分析</span>
+                <span class="item-bullet"><span class="dot"></span>课程适配评估</span>
+                <span class="item-bullet"><span class="dot"></span>就业前景分析</span>
+                <span class="item-bullet"><span class="dot"></span>跨专业可行性评估</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">🏫</div>
+            <div class="item-content">
+              <div class="item-title">院校选择与梯度方案定制</div>
+              <div class="item-desc">综合考量院校综合排名、专业排名、历年录取数据、录取偏好及学生个人背景，科学搭配"冲刺-核心-保底"三档院校梯度方案，最大化录取概率。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>冲刺院校</span>
+                <span class="item-bullet"><span class="dot"></span>核心院校</span>
+                <span class="item-bullet"><span class="dot"></span>保底院校</span>
+                <span class="item-bullet"><span class="dot"></span>历年数据参考</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">📅</div>
+            <div class="item-content">
+              <div class="item-title">全程时间线规划与进度管控</div>
+              <div class="item-desc">从签约之日起，为学生制定详细的申请时间线，涵盖语言考试备考节点、文书准备周期、网申提交截止日、面试安排等关键节点，并定期跟进、提醒，确保每一步都不落下。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">02</div>
+          <div><div class="section-title">文书材料撰写与打磨</div><div class="section-subtitle">Document Writing &amp; Polishing</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon">✍️</div>
+            <div class="item-content">
+              <div class="item-title">个人陈述 <span class="en">PS - Personal Statement</span></div>
+              <div class="item-desc">通过一对一深度访谈，挖掘学生独特的学术经历、个人成长故事和专业动机，由资深文书导师执笔撰写。初稿完成后进行多轮精修打磨，确保逻辑清晰、叙事生动、高度个性化，精准匹配目标院校的招生偏好。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>一对一深度访谈</span>
+                <span class="item-bullet"><span class="dot"></span>专业导师执笔</span>
+                <span class="item-bullet"><span class="dot"></span>多轮精修打磨</span>
+                <span class="item-bullet"><span class="dot"></span>个性化定制</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon">📄</div>
+            <div class="item-content">
+              <div class="item-title">学术简历 <span class="en">CV - Curriculum Vitae</span></div>
+              <div class="item-desc">按照国际学术规范格式，系统梳理并提炼学生的教育背景、学术研究、实习实践、竞赛获奖、技能证书等信息，以简洁有力的方式呈现核心竞争力，确保招生官在短时间内抓取关键亮点。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>国际标准格式</span>
+                <span class="item-bullet"><span class="dot"></span>亮点提炼</span>
+                <span class="item-bullet"><span class="dot"></span>量化成果呈现</span>
+                <span class="item-bullet"><span class="dot"></span>多版本适配</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon">📑</div>
+            <div class="item-content">
+              <div class="item-title">研究计划 <span class="en">RP - Research Proposal</span></div>
+              <div class="item-desc">针对研究型硕士（MPhil）及博士（PhD）申请，协助学生梳理研究方向，构建完整的研究框架，包含研究背景与文献综述、研究问题与假设、研究方法论、预期贡献等核心板块，确保计划书学术性与可行性兼备。</div>
+              <div class="item-tag">⚠️ RP 撰写需提前沟通，若研究方向涉及高度专业化领域或难度过高，将根据实际情况额外收费</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon blue">📬</div>
+            <div class="item-content">
+              <div class="item-title">推荐信策略指导</div>
+              <div class="item-desc">指导学生筛选最合适的推荐人（学术导师/实习主管等），提供推荐信撰写框架与要点建议，必要时协助润色推荐信内容，确保推荐信与整体申请材料形成有力呼应。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon blue">📋</div>
+            <div class="item-content">
+              <div class="item-title">网申表格填写与材料审核</div>
+              <div class="item-desc">全程协助学生完成各院校网申系统的表格填写，逐项核对个人信息、学术成绩、语言成绩等关键数据，并在提交前对全部申请材料进行最终审核，杜绝任何细节疏漏。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">03</div>
+          <div><div class="section-title">院校沟通与紧急事务处理</div><div class="section-subtitle">Admissions Communication &amp; Emergency Support</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon green">💬</div>
+            <div class="item-content">
+              <div class="item-title">招生办公室专业沟通</div>
+              <div class="item-desc">在申请全流程中，代表学生与目标院校招生办保持密切联络，包括但不限于：确认申请状态、咨询录取进度、补充材料提交、解答招生政策疑问等，确保信息传递高效准确。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>申请状态追踪</span>
+                <span class="item-bullet"><span class="dot"></span>录取进度咨询</span>
+                <span class="item-bullet"><span class="dot"></span>补充材料对接</span>
+                <span class="item-bullet"><span class="dot"></span>政策疑问解答</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon red">🚨</div>
+            <div class="item-content">
+              <div class="item-title">紧急事务快速响应与处理</div>
+              <div class="item-desc">留学申请过程中难免遇到突发状况，我们提供全天候快速响应机制，第一时间介入处理，将风险和损失降到最低。常见处理场景包括：</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>成绩单/材料上传错误</span>
+                <span class="item-bullet"><span class="dot"></span>错过缴纳留位费日期</span>
+                <span class="item-bullet"><span class="dot"></span>签证材料紧急补办</span>
+                <span class="item-bullet"><span class="dot"></span>毕业证/结业证问题</span>
+                <span class="item-bullet"><span class="dot"></span>学校系统故障处理</span>
+                <span class="item-bullet"><span class="dot"></span>申请截止日期变更</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">🔄</div>
+            <div class="item-content">
+              <div class="item-title">申请状态持续跟踪与反馈</div>
+              <div class="item-desc">定期登录各院校申请系统，实时监控每一所学校的审理进度，如有任何状态更新（如进入审核、等待面试、补材料通知等）第一时间通知学生及家长，确保全程信息透明。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">04</div>
+          <div><div class="section-title">面试与笔试专项培训</div><div class="section-subtitle">Interview &amp; Written Test Training</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon purple">🎤</div>
+            <div class="item-content">
+              <div class="item-title">面试专项辅导</div>
+              <div class="item-desc">凡涉及面试的专业，均在面试前提供系统化专项培训。内容包括：面试常见问题梳理与回答策略、专业知识问答模拟、英文口语表达训练、仪态与心态调整指导，并进行多轮模拟面试实战演练。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>高频问题题库</span>
+                <span class="item-bullet"><span class="dot"></span>回答策略指导</span>
+                <span class="item-bullet"><span class="dot"></span>口语表达训练</span>
+                <span class="item-bullet"><span class="dot"></span>模拟面试实战</span>
+                <span class="item-bullet"><span class="dot"></span>仪态心态指导</span>
+                <span class="item-bullet"><span class="dot"></span>面试复盘总结</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon purple">📝</div>
+            <div class="item-content">
+              <div class="item-title">笔试专项培训</div>
+              <div class="item-desc">若目标专业设有笔试环节，我们将根据往年真题及考试大纲，制定针对性备考方案，提供考点精讲、题型分析、限时模考等全方位辅导，帮助学生充分备战。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>往年真题分析</span>
+                <span class="item-bullet"><span class="dot"></span>考点精讲</span>
+                <span class="item-bullet"><span class="dot"></span>题型训练</span>
+                <span class="item-bullet"><span class="dot"></span>限时模考</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="service-section" style="margin-bottom:0;">
+        <div class="section-header">
+          <div class="section-number">05</div>
+          <div><div class="section-title">录取后续全流程服务</div><div class="section-subtitle">Post-Admission Full Support</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon green">🎉</div>
+            <div class="item-content">
+              <div class="item-title">Offer 选择与决策指导</div>
+              <div class="item-desc">当学生收到多封录取通知书时，从院校排名、专业实力、地理位置、学费生活成本、就业资源、校友网络等多维度进行综合对比分析，帮助学生及家长做出最优决策。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon green">💰</div>
+            <div class="item-content">
+              <div class="item-title">缴费指导与流程协助</div>
+              <div class="item-desc">详细指导留位费缴纳、学费支付的操作流程，包括缴费渠道选择（电汇/信用卡/第三方平台）、缴费时间节点提醒、汇款信息核实等，确保每一笔款项准确到账。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">📋</div>
+            <div class="item-content">
+              <div class="item-title">签证申请指导</div>
+              <div class="item-desc">提供港澳学生签证（Student Visa / Entry Permit）申请所需材料清单，指导材料准备与表格填写，并就签证常见问题提供专业建议，确保签证顺利获批。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">✈️</div>
+            <div class="item-content">
+              <div class="item-title">留学行前全方位准备</div>
+              <div class="item-desc">涵盖行前准备的方方面面：住宿安排建议、银行开户指引、电话卡办理、交通出行攻略、校园生活须知等，帮助学生快速适应全新的学习与生活环境。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>住宿安排</span>
+                <span class="item-bullet"><span class="dot"></span>银行开户</span>
+                <span class="item-bullet"><span class="dot"></span>电话卡办理</span>
+                <span class="item-bullet"><span class="dot"></span>交通出行</span>
+                <span class="item-bullet"><span class="dot"></span>校园生活须知</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== 英国 ===================== -->
+    <div class="region-content" id="region-uk">
+      <div class="price-hero">
+        <div class="region-badge">🎓 英国</div>
+        <div class="price-label">服 务 起 步 价</div>
+        <div class="price-value"><span class="currency">¥</span>50,000<span class="unit">起</span></div>
+        <div class="price-note">最终价格根据申请院校数量、专业难度、申请层级（本科/硕士/博士）等因素综合确定<br>全程一对一专属顾问服务，签约后即刻启动</div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">01</div>
+          <div><div class="section-title">申请方案与规划</div><div class="section-subtitle">Application Strategy &amp; Planning</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon gold">📊</div>
+            <div class="item-content">
+              <div class="item-title">个人背景深度评估与定位</div>
+              <div class="item-desc">系统评估学生本科院校背景（是否属于英国院校认可的 List 名单）、GPA 绩点、学术科研、实习实践、语言成绩（雅思/托福）等核心维度，结合英国各大院校的录取标准与偏好，精准定位申请竞争力。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">🎯</div>
+            <div class="item-content">
+              <div class="item-title">专业选择与方向规划</div>
+              <div class="item-desc">深入分析英国高校各专业的课程设置、研究方向、就业前景与行业认证情况（如 AMBA、EQUIS、RICS 等），结合学生个人学术兴趣与职业目标，推荐最优专业方案，同时评估跨专业申请的可行性及所需补充条件。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>课程设置分析</span>
+                <span class="item-bullet"><span class="dot"></span>行业认证评估</span>
+                <span class="item-bullet"><span class="dot"></span>就业前景研判</span>
+                <span class="item-bullet"><span class="dot"></span>跨专业可行性评估</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">🏫</div>
+            <div class="item-content">
+              <div class="item-title">院校选择与梯度方案定制</div>
+              <div class="item-desc">基于 QS、Times、THE 等主流排名及各校专业排名，参考历年录取大数据（含 List 要求、均分门槛、雅思最低分等），为学生量身打造"G5 冲刺-王爱曼华核心-QS 百强保底"等科学梯度方案，最大化整体录取概率。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>G5 冲刺</span>
+                <span class="item-bullet"><span class="dot"></span>王爱曼华核心</span>
+                <span class="item-bullet"><span class="dot"></span>QS 百强保底</span>
+                <span class="item-bullet"><span class="dot"></span>List 名单核查</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">📅</div>
+            <div class="item-content">
+              <div class="item-title">全程时间线规划与进度管控</div>
+              <div class="item-desc">根据英国院校开放申请时间（通常为每年 9-10 月）与滚动录取机制，制定精确的申请时间线，涵盖雅思备考节点、文书完成周期、各校申请轮次、推荐信提交、面试安排等关键里程碑，确保在最佳时间窗口递交申请。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">02</div>
+          <div><div class="section-title">文书材料撰写与打磨</div><div class="section-subtitle">Document Writing &amp; Polishing</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon">✍️</div>
+            <div class="item-content">
+              <div class="item-title">个人陈述 <span class="en">PS - Personal Statement</span></div>
+              <div class="item-desc">针对英国院校招生偏好，通过一对一深度访谈挖掘学生的学术热情、研究经历与职业规划。资深文书导师根据各校具体要求撰写高度定制化 PS，经过反复打磨，确保语言地道、逻辑严谨、亮点突出。每所院校可根据其特点微调内容侧重。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>一对一深度访谈</span>
+                <span class="item-bullet"><span class="dot"></span>院校定制化撰写</span>
+                <span class="item-bullet"><span class="dot"></span>多轮修改打磨</span>
+                <span class="item-bullet"><span class="dot"></span>母语级语言润色</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon">📄</div>
+            <div class="item-content">
+              <div class="item-title">学术简历 <span class="en">CV - Curriculum Vitae</span></div>
+              <div class="item-desc">遵循英国学术界通用的 CV 规范，系统梳理教育背景、学术成果、科研项目、实习经历、课外活动与技能证书等，以精炼、量化的方式呈现，使招生官一目了然。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon">📑</div>
+            <div class="item-content">
+              <div class="item-title">研究计划 <span class="en">RP - Research Proposal</span></div>
+              <div class="item-desc">适用于英国研究型硕士（MRes / MPhil）及博士（PhD）申请，协助学生确定研究课题，搭建包含文献综述、研究问题、方法论、时间规划、预期贡献在内的完整框架，同时可协助联系潜在导师（套磁服务）。</div>
+              <div class="item-tag">⚠️ RP 撰写及套磁服务需提前沟通，视复杂程度可能额外收费</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon blue">📬</div>
+            <div class="item-content">
+              <div class="item-title">推荐信策略指导与润色</div>
+              <div class="item-desc">指导学生选择最合适的推荐人组合（学术推荐人 + 职业推荐人），提供英式推荐信撰写模板与内容要点建议，必要时对推荐信进行全文润色与优化，确保与 PS 及整体申请叙事高度一致。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon blue">📋</div>
+            <div class="item-content">
+              <div class="item-title">网申表格填写与材料审核</div>
+              <div class="item-desc">全程代填或辅助填写英国各院校官方申请系统表格，逐项核对成绩单、学历证明、语言成绩等上传材料，提交前对所有申请材料进行最终全面审核，确保信息准确无误、格式合规。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">03</div>
+          <div><div class="section-title">院校沟通与紧急事务处理</div><div class="section-subtitle">Admissions Communication &amp; Emergency Support</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon green">💬</div>
+            <div class="item-content">
+              <div class="item-title">招生办公室专业沟通</div>
+              <div class="item-desc">全程代为与英国各校招生办（Admissions Office）进行邮件及电话沟通，包括申请状态查询、补交材料对接、录取条件确认、延期入学（Deferral）咨询等，确保信息及时、准确、专业。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>申请状态查询</span>
+                <span class="item-bullet"><span class="dot"></span>补交材料对接</span>
+                <span class="item-bullet"><span class="dot"></span>Conditional Offer 条件确认</span>
+                <span class="item-bullet"><span class="dot"></span>延期入学咨询</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon red">🚨</div>
+            <div class="item-content">
+              <div class="item-title">紧急事务快速响应与处理</div>
+              <div class="item-desc">针对申请过程中可能出现的各类突发状况，提供快速介入与专业处理，最大限度降低对申请结果的影响。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>申请材料上传错误或遗漏</span>
+                <span class="item-bullet"><span class="dot"></span>错过押金缴纳截止日</span>
+                <span class="item-bullet"><span class="dot"></span>Conditional Offer 条件未达标</span>
+                <span class="item-bullet"><span class="dot"></span>CAS 签发延迟</span>
+                <span class="item-bullet"><span class="dot"></span>签证材料紧急补办</span>
+                <span class="item-bullet"><span class="dot"></span>语言班申请与衔接</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">🔄</div>
+            <div class="item-content">
+              <div class="item-title">申请状态持续跟踪与反馈</div>
+              <div class="item-desc">实时监控各校申请系统审理进度，任何状态更新（面试通知、补材料要求、录取/拒信等）第一时间同步给学生及家长，全程透明可控。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">04</div>
+          <div><div class="section-title">面试与笔试专项培训</div><div class="section-subtitle">Interview &amp; Written Test Training</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon purple">🎤</div>
+            <div class="item-content">
+              <div class="item-title">面试专项辅导</div>
+              <div class="item-desc">英国 G5 及部分热门专业面试（如牛剑 MMI、帝国理工技术面、UCL 小组讨论等）需针对性准备。我们提供院校+专业维度的定制化面试辅导，涵盖常见问题题库、回答策略、学术讨论模拟及多轮实战演练。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>院校专项题库</span>
+                <span class="item-bullet"><span class="dot"></span>学术讨论模拟</span>
+                <span class="item-bullet"><span class="dot"></span>多轮模拟面试</span>
+                <span class="item-bullet"><span class="dot"></span>表达与仪态训练</span>
+                <span class="item-bullet"><span class="dot"></span>面试复盘分析</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon purple">📝</div>
+            <div class="item-content">
+              <div class="item-title">笔试 / 入学测试培训</div>
+              <div class="item-desc">针对部分英国院校设有的入学笔试或 Written Assessment（如 TSA、BMAT、MAT 及各校自主命题笔试），提供考试形式解析、历年真题训练、答题技巧精讲及限时模考服务。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>考试大纲分析</span>
+                <span class="item-bullet"><span class="dot"></span>历年真题精练</span>
+                <span class="item-bullet"><span class="dot"></span>答题技巧指导</span>
+                <span class="item-bullet"><span class="dot"></span>限时全真模考</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section" style="margin-bottom:0;">
+        <div class="section-header">
+          <div class="section-number">05</div>
+          <div><div class="section-title">录取后续全流程服务</div><div class="section-subtitle">Post-Admission Full Support</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon green">🎉</div>
+            <div class="item-content">
+              <div class="item-title">Offer 选择与决策指导</div>
+              <div class="item-desc">综合对比各校 Offer 的排名、专业实力、地理位置、学费与生活成本、实习就业资源、毕业生签证（Graduate Route）等因素，为学生及家长提供全面决策参考。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon green">💰</div>
+            <div class="item-content">
+              <div class="item-title">押金缴纳与学费支付指导</div>
+              <div class="item-desc">指导完成 Deposit / Tuition Fee 缴纳，涵盖支付方式选择（国际电汇 / Flywire / 信用卡）、汇款路径优化、缴费截止日提醒、到账确认等全流程。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">📋</div>
+            <div class="item-content">
+              <div class="item-title">CAS 获取与签证申请指导</div>
+              <div class="item-desc">协助学生完成 CAS（Confirmation of Acceptance for Studies）的申请与获取，并提供英国学生签证（Student Route Visa）的完整材料清单、表格填写指导、资金证明准备建议、签证中心预约协助等一站式服务。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>CAS 申请协助</span>
+                <span class="item-bullet"><span class="dot"></span>签证材料准备</span>
+                <span class="item-bullet"><span class="dot"></span>资金证明指导</span>
+                <span class="item-bullet"><span class="dot"></span>签证中心预约</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">✈️</div>
+            <div class="item-content">
+              <div class="item-title">留学行前全方位准备</div>
+              <div class="item-desc">提供全面的行前指导，包括住宿申请建议（校内宿舍 / 校外租房）、BRP 领取提醒、英国银行开户攻略、手机卡选择、GP 注册、Police Registration、校园报到流程等，帮助学生无缝衔接英国生活。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>住宿申请</span>
+                <span class="item-bullet"><span class="dot"></span>BRP 领取</span>
+                <span class="item-bullet"><span class="dot"></span>银行开户</span>
+                <span class="item-bullet"><span class="dot"></span>GP 注册</span>
+                <span class="item-bullet"><span class="dot"></span>Police Registration</span>
+                <span class="item-bullet"><span class="dot"></span>行李清单</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== 美国 ===================== -->
+    <div class="region-content" id="region-us">
+      <div class="price-hero">
+        <div class="region-badge">🎓 美国</div>
+        <div class="price-label">服 务 起 步 价</div>
+        <div class="price-value"><span class="currency">¥</span>60,000<span class="unit">起</span></div>
+        <div class="price-note">最终价格根据申请院校数量、专业难度、申请层级（本科/硕士/博士）等因素综合确定<br>全程一对一专属顾问服务，签约后即刻启动</div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">01</div>
+          <div><div class="section-title">申请方案与规划</div><div class="section-subtitle">Application Strategy &amp; Planning</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon gold">📊</div>
+            <div class="item-content">
+              <div class="item-title">个人背景深度评估与定位</div>
+              <div class="item-desc">全面评估学生的本科院校背景、GPA（含 WES 认证成绩评估建议）、GRE/GMAT 标化成绩、托福/雅思语言水平、科研论文、实习经历、课外活动领导力等维度，结合美国院校录取数据库进行精准竞争力定位。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">🎯</div>
+            <div class="item-content">
+              <div class="item-title">专业选择与方向规划</div>
+              <div class="item-desc">深入研究美国各校专业设置、细分方向（Track / Concentration）、师资力量、实验室资源、校企合作项目及毕业就业数据（如 STEM 认证、OPT 时长等），为学生制定兼顾学术深度与职业发展的专业选择方案。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>细分方向分析</span>
+                <span class="item-bullet"><span class="dot"></span>师资与实验室评估</span>
+                <span class="item-bullet"><span class="dot"></span>STEM 认证确认</span>
+                <span class="item-bullet"><span class="dot"></span>OPT/CPT 政策解读</span>
+                <span class="item-bullet"><span class="dot"></span>跨专业申请评估</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">🏫</div>
+            <div class="item-content">
+              <div class="item-title">院校选择与梯度方案定制</div>
+              <div class="item-desc">参考 U.S. News、QS 等排名及各专业细分排名，结合历年录取数据（GPA 中位数、GRE 均分、录取率等），为学生精心设计"藤校/Top 10 冲刺 - Top 30 核心 - Top 50 保底"多层梯度方案，兼顾梦想与稳妥。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>藤校/Top 10 冲刺</span>
+                <span class="item-bullet"><span class="dot"></span>Top 30 核心</span>
+                <span class="item-bullet"><span class="dot"></span>Top 50 保底</span>
+                <span class="item-bullet"><span class="dot"></span>录取数据支撑</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">📅</div>
+            <div class="item-content">
+              <div class="item-title">全程时间线规划与进度管控</div>
+              <div class="item-desc">针对美国申请的多轮次机制（EA/ED/RD 或各校不同 Round），制定精细化时间线，覆盖标化考试安排、文书撰写节奏、网申提交批次、推荐信催交、面试准备等所有关键节点，确保每一个窗口期都被充分利用。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">🔬</div>
+            <div class="item-content">
+              <div class="item-title">背景提升策略建议</div>
+              <div class="item-desc">根据目标院校录取偏好，为学生提供软背景提升的方向性建议，包括科研项目参与、论文发表规划、高含金量实习推荐方向、志愿者活动及领导力经历的策略性规划，全面增强申请材料的说服力。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">02</div>
+          <div><div class="section-title">文书材料撰写与打磨</div><div class="section-subtitle">Document Writing &amp; Polishing</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon">✍️</div>
+            <div class="item-content">
+              <div class="item-title">个人陈述 / 目的陈述 <span class="en">PS / SOP - Statement of Purpose</span></div>
+              <div class="item-desc">美国院校对文书的个性化与深度要求极高。我们通过多轮深度访谈，精准提炼学生的学术旅程、研究兴趣与职业愿景，由资深导师为每所目标院校量身撰写独立版本的 PS/SOP，确保叙事逻辑清晰、观点独到、高度契合各校项目特色。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>多轮深度访谈</span>
+                <span class="item-bullet"><span class="dot"></span>每校独立版本</span>
+                <span class="item-bullet"><span class="dot"></span>反复修改打磨</span>
+                <span class="item-bullet"><span class="dot"></span>母语级润色</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon">📝</div>
+            <div class="item-content">
+              <div class="item-title">补充文书 / 短文 <span class="en">Supplemental Essays</span></div>
+              <div class="item-desc">许多美国院校要求额外的短文（如 Why School、Diversity Essay、Leadership Essay 等）。我们针对每一篇补充文书进行单独构思与撰写，确保内容与主文书相辅相成、不重复，全方位展示学生的多面性。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon">📄</div>
+            <div class="item-content">
+              <div class="item-title">学术简历 <span class="en">CV / Resume</span></div>
+              <div class="item-desc">根据美国院校偏好，为学生打造结构清晰、重点突出的学术简历，精确量化每一段经历的成果与贡献，突出学术潜力和专业能力。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon">📑</div>
+            <div class="item-content">
+              <div class="item-title">研究计划 / Writing Sample</div>
+              <div class="item-desc">针对研究型硕士及 PhD 申请，提供 Research Proposal 或 Writing Sample 的撰写指导与润色服务。协助明确研究方向、搭建学术论证框架，并可提供导师套磁信（Email to Professors）的撰写辅导。</div>
+              <div class="item-tag">⚠️ RP / Writing Sample 及套磁服务需提前沟通，视复杂程度可能额外收费</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon blue">📬</div>
+            <div class="item-content">
+              <div class="item-title">推荐信全程策略指导</div>
+              <div class="item-desc">协助学生甄选最佳推荐人组合（通常 2-3 封），提供每封推荐信的内容建议与撰写框架，指导推荐人如何具体、有力地评价学生的学术能力与个人品质，并全程跟进推荐信提交进度。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon blue">📋</div>
+            <div class="item-content">
+              <div class="item-title">网申系统填写与材料审核</div>
+              <div class="item-desc">全程辅助填写各校网申系统（Common App / 院校独立系统等），核对成绩单、标化成绩送分、语言成绩等上传材料，提交前进行全面终审，确保无误。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">03</div>
+          <div><div class="section-title">院校沟通与紧急事务处理</div><div class="section-subtitle">Admissions Communication &amp; Emergency Support</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon green">💬</div>
+            <div class="item-content">
+              <div class="item-title">招生办专业沟通</div>
+              <div class="item-desc">在申请全程中代为与美国各校招生委员会（Admissions Committee）进行邮件沟通，包括申请状态确认、Waitlist 加信（LOCI）撰写与提交、补充材料对接、奖学金咨询等。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>申请状态查询</span>
+                <span class="item-bullet"><span class="dot"></span>Waitlist 加信策略</span>
+                <span class="item-bullet"><span class="dot"></span>奖学金 / RA/TA 咨询</span>
+                <span class="item-bullet"><span class="dot"></span>补充材料提交</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon red">🚨</div>
+            <div class="item-content">
+              <div class="item-title">紧急事务快速响应与处理</div>
+              <div class="item-desc">应对美国申请中的各类紧急情况，快速介入、专业处理，包括但不限于：</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>申请材料上传错误/遗漏</span>
+                <span class="item-bullet"><span class="dot"></span>标化成绩送分延迟</span>
+                <span class="item-bullet"><span class="dot"></span>推荐信未按时提交</span>
+                <span class="item-bullet"><span class="dot"></span>I-20 签发问题</span>
+                <span class="item-bullet"><span class="dot"></span>SEVIS 费用缴纳</span>
+                <span class="item-bullet"><span class="dot"></span>签证面签准备</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">🔄</div>
+            <div class="item-content">
+              <div class="item-title">申请状态持续跟踪与反馈</div>
+              <div class="item-desc">实时监控所有已提交申请的审理状态，包括面试邀请、材料补充通知、Waitlist 动态、录取/拒信等，第一时间同步并给出后续行动建议。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">04</div>
+          <div><div class="section-title">面试与笔试专项培训</div><div class="section-subtitle">Interview &amp; Written Test Training</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon purple">🎤</div>
+            <div class="item-content">
+              <div class="item-title">面试专项辅导</div>
+              <div class="item-desc">美国院校面试形式多样（校友面试、招生官面试、Kira/InitialView 视频面试等），我们根据各校面试特点提供针对性辅导，涵盖行为面试问题（Behavioral Questions）、学术讨论、案例分析等，并进行多轮全真模拟。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>各校面试形式解析</span>
+                <span class="item-bullet"><span class="dot"></span>行为面试问题训练</span>
+                <span class="item-bullet"><span class="dot"></span>视频面试专项指导</span>
+                <span class="item-bullet"><span class="dot"></span>Case Study 模拟</span>
+                <span class="item-bullet"><span class="dot"></span>多轮全真演练</span>
+                <span class="item-bullet"><span class="dot"></span>面试复盘优化</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon purple">📝</div>
+            <div class="item-content">
+              <div class="item-title">笔试 / 入学测试培训</div>
+              <div class="item-desc">部分美国项目设有入学笔试或在线测评，我们提供考试内容分析、题型讲解、实战演练等全套辅导，帮助学生高效备考，从容应对。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section" style="margin-bottom:0;">
+        <div class="section-header">
+          <div class="section-number">05</div>
+          <div><div class="section-title">录取后续全流程服务</div><div class="section-subtitle">Post-Admission Full Support</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon green">🎉</div>
+            <div class="item-content">
+              <div class="item-title">Offer 选择与决策指导</div>
+              <div class="item-desc">综合排名、专业实力、地理位置、学费与奖学金、就业数据、H-1B 签证友好度、校友网络等维度，全面对比各校 Offer，为学生与家长提供数据驱动的决策建议。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon green">💰</div>
+            <div class="item-content">
+              <div class="item-title">入学押金与学费缴纳指导</div>
+              <div class="item-desc">指导完成 Enrollment Deposit 缴纳及后续学费支付，涵盖汇款方式选择、Flywire / 电汇操作指导、缴费截止日提醒等全流程服务。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">📋</div>
+            <div class="item-content">
+              <div class="item-title">I-20 获取与 F-1 签证指导</div>
+              <div class="item-desc">协助完成 I-20 申请所需材料提交，指导 SEVIS 费缴纳、DS-160 表格填写、签证面签准备（常见问题整理、模拟面签演练），确保 F-1 学生签证顺利获批。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>I-20 材料协助</span>
+                <span class="item-bullet"><span class="dot"></span>SEVIS 费缴纳</span>
+                <span class="item-bullet"><span class="dot"></span>DS-160 填写指导</span>
+                <span class="item-bullet"><span class="dot"></span>模拟签证面签</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">✈️</div>
+            <div class="item-content">
+              <div class="item-title">留学行前全方位准备</div>
+              <div class="item-desc">提供详尽的行前指导，涵盖住宿选择（校内宿舍 / 校外公寓）、美国银行开户、手机套餐选择、SSN 申请提醒、医疗保险说明、校园 Orientation 注册、选课指导等，帮助学生无缝过渡到美国学习生活。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>住宿选择</span>
+                <span class="item-bullet"><span class="dot"></span>银行开户</span>
+                <span class="item-bullet"><span class="dot"></span>医疗保险</span>
+                <span class="item-bullet"><span class="dot"></span>选课指导</span>
+                <span class="item-bullet"><span class="dot"></span>Orientation 注册</span>
+                <span class="item-bullet"><span class="dot"></span>行李清单</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== 澳新 ===================== -->
+    <div class="region-content" id="region-au">
+      <div class="price-hero">
+        <div class="region-badge">🎓 澳大利亚 · 新西兰</div>
+        <div class="price-label">服 务 起 步 价</div>
+        <div class="price-value"><span class="currency">¥</span>40,000<span class="unit">起</span></div>
+        <div class="price-note">最终价格根据申请院校数量、专业难度、申请层级（本科/硕士/博士）等因素综合确定<br>全程一对一专属顾问服务，签约后即刻启动</div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">01</div>
+          <div><div class="section-title">申请方案与规划</div><div class="section-subtitle">Application Strategy &amp; Planning</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon gold">📊</div>
+            <div class="item-content">
+              <div class="item-title">个人背景深度评估与定位</div>
+              <div class="item-desc">全面评估学生的本科院校层次（985/211/双非）、加权/算术均分、雅思/托福语言水平、科研实习经历等核心要素，结合澳洲八大（Go8）及新西兰各校的录取标准与均分门槛，精准定位申请竞争力与目标区间。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">🎯</div>
+            <div class="item-content">
+              <div class="item-title">专业选择与方向规划</div>
+              <div class="item-desc">深入分析澳新院校各专业的课程体系、行业认证（如 EA 工程认证、CPA 会计认证、ANMAC 护理认证等）、实习机会、移民加分潜力及毕业薪资数据，为学生推荐兼顾学术发展与职业回报的最优专业方案。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>课程体系分析</span>
+                <span class="item-bullet"><span class="dot"></span>行业认证评估</span>
+                <span class="item-bullet"><span class="dot"></span>移民加分评估</span>
+                <span class="item-bullet"><span class="dot"></span>就业薪资参考</span>
+                <span class="item-bullet"><span class="dot"></span>跨专业可行性评估</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">🏫</div>
+            <div class="item-content">
+              <div class="item-title">院校选择与梯度方案定制</div>
+              <div class="item-desc">综合 QS、THE 等排名及专业排名，参考各校对中国不同层次院校的均分要求，为学生打造"Go8 冲刺 - Go8 核心 - 优质非八大保底"的科学梯度方案，同时可搭配新西兰奥克兰大学、奥塔哥大学等优质院校，拓宽选择面。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>Go8 八大冲刺</span>
+                <span class="item-bullet"><span class="dot"></span>Go8 核心匹配</span>
+                <span class="item-bullet"><span class="dot"></span>优质非八大保底</span>
+                <span class="item-bullet"><span class="dot"></span>新西兰名校搭配</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon gold">📅</div>
+            <div class="item-content">
+              <div class="item-title">全程时间线规划与进度管控</div>
+              <div class="item-desc">根据澳新院校 2 月和 7 月双入学季的特点，合理规划申请节奏，覆盖语言考试安排、文书准备、网申提交、Conditional Offer 换取 Full Offer、COE 获取等完整时间线，确保不错过任何关键时间窗口。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">02</div>
+          <div><div class="section-title">文书材料撰写与打磨</div><div class="section-subtitle">Document Writing &amp; Polishing</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon">✍️</div>
+            <div class="item-content">
+              <div class="item-title">个人陈述 / 目的陈述 <span class="en">PS / SOP</span></div>
+              <div class="item-desc">通过深度访谈梳理学生的学术动机、个人经历与职业目标，由资深文书导师针对澳新院校的偏好风格进行撰写。初稿完成后经过多轮修改与母语级润色，确保内容真实、逻辑流畅、表达地道。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>深度访谈挖掘</span>
+                <span class="item-bullet"><span class="dot"></span>专业导师撰写</span>
+                <span class="item-bullet"><span class="dot"></span>多轮修改打磨</span>
+                <span class="item-bullet"><span class="dot"></span>母语级润色</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon">📄</div>
+            <div class="item-content">
+              <div class="item-title">学术简历 <span class="en">CV - Curriculum Vitae</span></div>
+              <div class="item-desc">遵循国际学术简历规范，系统呈现教育背景、学术成果、科研经历、工作实习、技能证书等信息，重点突出与目标专业相关的经历与成就，量化展示核心竞争力。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon">📑</div>
+            <div class="item-content">
+              <div class="item-title">研究计划 <span class="en">RP - Research Proposal</span></div>
+              <div class="item-desc">针对澳新研究型硕士（MPhil / MRes）及博士（PhD）申请，协助学生构建完整的研究计划，涵盖研究背景、文献综述、研究问题、方法论及时间规划。同时提供导师套磁策略指导，助力成功对接心仪导师。</div>
+              <div class="item-tag">⚠️ RP 撰写及套磁服务需提前沟通，视复杂程度可能额外收费</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon blue">📬</div>
+            <div class="item-content">
+              <div class="item-title">推荐信策略指导与润色</div>
+              <div class="item-desc">协助学生选择最佳推荐人组合，提供推荐信撰写框架与要点建议，并对推荐信内容进行全文润色与优化，确保与整体申请形成强有力的呼应和佐证。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon blue">📋</div>
+            <div class="item-content">
+              <div class="item-title">网申表格填写与材料审核</div>
+              <div class="item-desc">全程辅助完成澳新各校在线申请表格的填写，逐项核实个人信息、成绩单、语言成绩、学历证明等上传材料，提交前进行全面终审，杜绝遗漏与错误。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">03</div>
+          <div><div class="section-title">院校沟通与紧急事务处理</div><div class="section-subtitle">Admissions Communication &amp; Emergency Support</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon green">💬</div>
+            <div class="item-content">
+              <div class="item-title">招生办专业沟通</div>
+              <div class="item-desc">全程代为与澳新院校招生部门保持沟通，包括申请状态查询、录取条件确认、学分减免（Credit Transfer）咨询、语言班衔接方案咨询等，确保信息畅通高效。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>申请状态追踪</span>
+                <span class="item-bullet"><span class="dot"></span>录取条件确认</span>
+                <span class="item-bullet"><span class="dot"></span>学分减免咨询</span>
+                <span class="item-bullet"><span class="dot"></span>语言班衔接方案</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon red">🚨</div>
+            <div class="item-content">
+              <div class="item-title">紧急事务快速响应与处理</div>
+              <div class="item-desc">快速介入处理申请中的各类突发情况，将影响降到最低：</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>材料上传错误或遗漏</span>
+                <span class="item-bullet"><span class="dot"></span>Conditional Offer 条件未达标</span>
+                <span class="item-bullet"><span class="dot"></span>错过接受 Offer 截止日</span>
+                <span class="item-bullet"><span class="dot"></span>COE 签发延迟</span>
+                <span class="item-bullet"><span class="dot"></span>签证材料紧急补办</span>
+                <span class="item-bullet"><span class="dot"></span>GTE 声明撰写</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">🔄</div>
+            <div class="item-content">
+              <div class="item-title">申请状态持续跟踪与反馈</div>
+              <div class="item-desc">持续监控各校申请系统的审理动态，任何状态更新第一时间同步学生及家长，包括补材料要求、有条件录取通知、正式录取通知等，确保全程信息透明。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="section-header">
+          <div class="section-number">04</div>
+          <div><div class="section-title">面试与笔试专项培训</div><div class="section-subtitle">Interview &amp; Written Test Training</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon purple">🎤</div>
+            <div class="item-content">
+              <div class="item-title">面试专项辅导</div>
+              <div class="item-desc">部分澳新热门专业（如墨尔本大学管理硕士、部分医学与教育类专业）设有面试环节。我们根据各校面试形式（视频面试 / 真人面试 / 小组讨论）提供系统化辅导与多轮模拟练习。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>院校面试形式解析</span>
+                <span class="item-bullet"><span class="dot"></span>高频问题训练</span>
+                <span class="item-bullet"><span class="dot"></span>多轮模拟演练</span>
+                <span class="item-bullet"><span class="dot"></span>复盘优化建议</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon purple">📝</div>
+            <div class="item-content">
+              <div class="item-title">笔试 / 入学测试培训</div>
+              <div class="item-desc">若目标专业设有入学笔试或在线测评（如部分商科的 GMAT/GRE 替代测试、设计类的作品集要求等），提供针对性辅导与备考方案，帮助学生从容应对。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section" style="margin-bottom:0;">
+        <div class="section-header">
+          <div class="section-number">05</div>
+          <div><div class="section-title">录取后续全流程服务</div><div class="section-subtitle">Post-Admission Full Support</div></div>
+        </div>
+        <div class="service-grid">
+          <div class="service-item">
+            <div class="item-icon green">🎉</div>
+            <div class="item-content">
+              <div class="item-title">Offer 选择与决策指导</div>
+              <div class="item-desc">从院校排名、专业质量、城市生活成本、移民政策友好度、毕业生工签（PSW）时长、校友就业数据等多维度为学生综合对比分析，帮助家长与学生做出最优入读决策。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon green">💰</div>
+            <div class="item-content">
+              <div class="item-title">缴费指导与 COE 获取</div>
+              <div class="item-desc">指导完成 Offer 接受与学费缴纳流程，协助获取 COE（Confirmation of Enrolment），涵盖缴费渠道选择、汇款信息核实、缴费截止日提醒等全流程服务。</div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">📋</div>
+            <div class="item-content">
+              <div class="item-title">签证申请全程指导</div>
+              <div class="item-desc">提供澳大利亚学生签证（Subclass 500）或新西兰学生签证的完整申请指导，包括材料清单、GTE 声明撰写辅导、资金证明准备、体检预约、电子签证递交等一站式服务。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>签证材料准备</span>
+                <span class="item-bullet"><span class="dot"></span>GTE 声明辅导</span>
+                <span class="item-bullet"><span class="dot"></span>资金证明指导</span>
+                <span class="item-bullet"><span class="dot"></span>体检预约提醒</span>
+                <span class="item-bullet"><span class="dot"></span>电子签证递交</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="item-icon teal">✈️</div>
+            <div class="item-content">
+              <div class="item-title">留学行前全方位准备</div>
+              <div class="item-desc">提供全面的行前指导：住宿申请（校内宿舍 / Homestay / 校外租房）、当地银行开户攻略、手机卡选择、公共交通卡办理（如 Opal / Myki）、OSHC 医疗保险激活、校园 Orientation 注册等，确保学生快速融入当地生活。</div>
+              <div class="item-bullets">
+                <span class="item-bullet"><span class="dot"></span>住宿安排</span>
+                <span class="item-bullet"><span class="dot"></span>银行开户</span>
+                <span class="item-bullet"><span class="dot"></span>OSHC 保险激活</span>
+                <span class="item-bullet"><span class="dot"></span>交通卡办理</span>
+                <span class="item-bullet"><span class="dot"></span>Orientation 注册</span>
+                <span class="item-bullet"><span class="dot"></span>行李清单</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== 王牌服务（所有地区共享） ===================== -->
+    <div class="premium-divider"><span>★ ★ ★</span></div>
+
+    <div class="premium-header">
+      <div class="premium-badge">👑 致远王牌服务</div>
+      <div class="premium-desc">以下为致远留学工作室的特色增值服务，助力学生全方位提升竞争力</div>
+    </div>
+
+    <div class="premium-grid">
+      <div class="premium-card">
+        <div class="premium-card-header">
+          <div class="premium-card-icon">🅣</div>
+          <div class="premium-card-title">托福家考保分服务<span class="sub">TOEFL Home Edition Score Guarantee</span></div>
+        </div>
+        <div class="premium-card-body">
+          <div class="premium-card-desc">为需要快速出分或冲刺高分的学生提供托福家庭版考试（TOEFL Home Edition）保分方案。由资深托福教研团队根据学生当前水平，制定个性化冲分计划，通过密集训练与实战模考，确保在约定周期内达到目标分数。</div>
+          <div class="premium-features">
+            <span class="premium-feature">✦ 个性化冲分方案</span>
+            <span class="premium-feature">✦ 资深教研团队</span>
+            <span class="premium-feature">✦ 全真模考实战</span>
+            <span class="premium-feature">✦ 考前密集冲刺</span>
+            <span class="premium-feature">✦ 不达标可重修</span>
+          </div>
+        </div>
+      </div>
+      <div class="premium-card">
+        <div class="premium-card-header">
+          <div class="premium-card-icon">🅖</div>
+          <div class="premium-card-title">GRE 家考保分服务<span class="sub">GRE Home Edition Score Guarantee</span></div>
+        </div>
+        <div class="premium-card-body">
+          <div class="premium-card-desc">针对申请需要提交 GRE 成绩的学生，提供 GRE 家庭版考试（GRE General Test at Home）保分方案。涵盖 Verbal、Quantitative 和 Analytical Writing 三大板块全科辅导，精准突破薄弱环节，高效达成目标成绩。</div>
+          <div class="premium-features">
+            <span class="premium-feature">✦ 三科全科辅导</span>
+            <span class="premium-feature">✦ 薄弱环节突破</span>
+            <span class="premium-feature">✦ 高频词汇特训</span>
+            <span class="premium-feature">✦ 数学满分冲刺</span>
+            <span class="premium-feature">✦ 写作模板精讲</span>
+          </div>
+        </div>
+      </div>
+      <div class="premium-card">
+        <div class="premium-card-header">
+          <div class="premium-card-icon">🎯</div>
+          <div class="premium-card-title">各校笔试面试深度辅助<span class="sub">School-Specific Test &amp; Interview Coaching</span></div>
+        </div>
+        <div class="premium-card-body">
+          <div class="premium-card-desc">区别于基础服务中的面试笔试培训，本王牌服务提供更深度、更精准的定制化辅助。由有目标院校就读/任教背景的导师一对一指导，深度还原真实考核场景，提供独家内部题库与应试策略，大幅度提升通过率。</div>
+          <div class="premium-features">
+            <span class="premium-feature">✦ 目标院校导师匹配</span>
+            <span class="premium-feature">✦ 独家真题题库</span>
+            <span class="premium-feature">✦ 一对一深度模拟</span>
+            <span class="premium-feature">✦ 评委视角反馈</span>
+            <span class="premium-feature">✦ 多轮实战演练</span>
+            <span class="premium-feature">✦ 临场策略指导</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="premium-note">💡 王牌服务为独立增值项目，收费标准根据学生实际需求与目标分数/院校单独评估，详情请咨询您的专属顾问。</div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">© 2026 致远留学工作室 · Reach Education · 版权所有</div>
+    <div class="footer-right">用专业与真诚，助你抵达更远的未来</div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(region) {
+  // Update tabs
+  document.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  // Update content
+  document.querySelectorAll('.region-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('region-' + region).classList.add('active');
+
+  // Scroll to top of content
+  document.querySelector('.content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+
+
+</body></html>
